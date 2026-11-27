@@ -1,24 +1,24 @@
 # Project Requirements: Pixelcraft Studio (WordPress)
 
 ## 1. Custom Theme
-- [ ] style.css with proper theme header
-- [ ] functions.php, index.php, header.php, footer.php, page.php
-- [ ] screenshot.png
-- [ ] Template hierarchy for pages
-- [ ] Archive template(s) created and working (archive.php / category.php if needed)
-- [ ] theme.json (global styles, color palette)
-- [ ] Enqueue compiled style.css and main.js (with defer)
+- [x] style.css with proper theme header
+- [x] functions.php, index.php, header.php, footer.php, page.php
+- [x] screenshot.png
+- [x] Template hierarchy for pages
+- [x] Archive template(s) created and working (archive.php / category.php if needed)
+- [x] theme.json (global styles, color palette)
+- [x] Enqueue compiled style.css and main.js (with defer)
 - [ ] Theme supports: title-tag, post-thumbnails, menus, html5, custom-logo, automatic-feed-links
 
 ## 2. Elementor (Free)
-- [ ] Elementor integrated with custom theme
-- [ ] Page content built with Elementor (hero, columns, buttons)
-- [ ] Header/footer via header.php / footer.php using wp_nav_menu
-- [ ] "Full Width" page template
-- [ ] No Elementor Pro features
+- [x] Elementor integrated with custom theme
+- [x] Page content built with Elementor (hero, columns, buttons)
+- [x] Header/footer via header.php / footer.php using wp_nav_menu
+- [x] "Full Width" page template
+- [x] No Elementor Pro features
 
 ## 3. Pages (min. 5)
-- [ ] Home
+- [x] Home
 - [ ] About
 - [ ] Services
 - [ ] Projects
