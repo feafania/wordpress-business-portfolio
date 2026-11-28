@@ -22,8 +22,8 @@
 - [x] About
 - [x] Services
 - [ ] Projects
-- [ ] Contact
-- [ ] Realistic structured content (headings, sections, lists, CTAs)
+- [x] Contact
+- [x] Realistic structured content (headings, sections, lists, CTAs)
 
 ## 4. Contact Form (Contact Form 7 or Forminator)
 - [ ] Implemented with Contact Form 7 or Forminator (free)
