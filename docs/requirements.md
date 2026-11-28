@@ -20,7 +20,7 @@
 ## 3. Pages (min. 5)
 - [x] Home
 - [x] About
-- [ ] Services
+- [x] Services
 - [ ] Projects
 - [ ] Contact
 - [ ] Realistic structured content (headings, sections, lists, CTAs)
