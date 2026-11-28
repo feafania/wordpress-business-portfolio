@@ -21,10 +21,10 @@
 - [x] Full Width page template
 
 ## Phase 5: Custom Post Type
-- [x] CPT project + taxonomy project-type
-- [x] Custom fields
+- [ ] CPT project + taxonomy project-type
+- [ ] Custom fields
 - [x] archive-project.php, single-project.php
-- [x] 6 sample projects
+- [ ] 6 sample projects
 
 ## Phase 6: Content
 - [ ] Build 5 pages in Elementor

@@ -19,7 +19,7 @@
 
 ## 3. Pages (min. 5)
 - [x] Home
-- [ ] About
+- [x] About
 - [ ] Services
 - [ ] Projects
 - [ ] Contact
