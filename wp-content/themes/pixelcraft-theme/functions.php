@@ -109,3 +109,82 @@ add_action( 'after_setup_theme', 'pixelcraft_elementor_support' );
  */
 require_once get_template_directory() . '/inc/post-types.php';
 require_once get_template_directory() . '/inc/meta-boxes.php';
+
+/**
+ * Breadcrumbs for project views (theme-level, no plugin needed).
+ */
+function pixelcraft_breadcrumbs() {
+	$items   = array();
+	$items[] = array( __( 'Home', 'pixelcraft' ), home_url( '/' ) );
+
+	if ( is_singular( 'project' ) ) {
+		$items[] = array( __( 'Projects', 'pixelcraft' ), get_post_type_archive_link( 'project' ) );
+		$items[] = array( get_the_title(), '' );
+	} elseif ( is_tax( 'project-type' ) ) {
+		$items[] = array( __( 'Projects', 'pixelcraft' ), get_post_type_archive_link( 'project' ) );
+		$items[] = array( single_term_title( '', false ), '' );
+	} elseif ( is_post_type_archive( 'project' ) ) {
+		$items[] = array( __( 'Projects', 'pixelcraft' ), '' );
+	} else {
+		return;
+	}
+
+	echo '<nav class="breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'pixelcraft' ) . '"><ol>';
+	$last = count( $items ) - 1;
+	foreach ( $items as $i => $item ) {
+		if ( $i === $last || '' === $item[1] ) {
+			echo '<li aria-current="page">' . esc_html( $item[0] ) . '</li>';
+		} else {
+			echo '<li><a href="' . esc_url( $item[1] ) . '">' . esc_html( $item[0] ) . '</a></li>';
+		}
+	}
+	echo '</ol></nav>';
+}
+
+/**
+ * JSON-LD structured data (CreativeWork) on single project pages.
+ */
+function pixelcraft_project_jsonld() {
+	if ( ! is_singular( 'project' ) ) {
+		return;
+	}
+
+	$id    = get_the_ID();
+	$terms = get_the_terms( $id, 'project-type' );
+	$data  = array(
+		'@context'      => 'https://schema.org',
+		'@type'         => 'CreativeWork',
+		'name'          => get_the_title( $id ),
+		'description'   => wp_strip_all_tags( get_the_excerpt( $id ) ),
+		'url'           => get_permalink( $id ),
+		'datePublished' => get_the_date( 'c', $id ),
+		'dateModified'  => get_the_modified_date( 'c', $id ),
+		'author'        => array(
+			'@type' => 'Organization',
+			'name'  => get_bloginfo( 'name' ),
+			'url'   => home_url( '/' ),
+		),
+	);
+
+	if ( has_post_thumbnail( $id ) ) {
+		$data['image'] = get_the_post_thumbnail_url( $id, 'large' );
+	}
+	if ( $terms && ! is_wp_error( $terms ) ) {
+		$data['genre'] = wp_list_pluck( $terms, 'name' );
+	}
+
+	$project_url = get_post_meta( $id, 'project_url', true );
+	if ( $project_url ) {
+		$data['sameAs'] = esc_url_raw( $project_url );
+	}
+	$client = get_post_meta( $id, 'client_name', true );
+	if ( $client ) {
+		$data['sponsor'] = array(
+			'@type' => 'Organization',
+			'name'  => $client,
+		);
+	}
+
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'pixelcraft_project_jsonld' );
