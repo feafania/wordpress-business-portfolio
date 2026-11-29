@@ -23,6 +23,8 @@ function pixelcraft_setup() {
 	// Featured images.
 	add_theme_support( 'post-thumbnails' );
 	add_image_size( 'pixelcraft-card', 800, 600, true );
+    add_image_size( 'pixelcraft-card-sm', 400, 300, true );
+    add_image_size( 'pixelcraft-card-lg', 1200, 900, true );
 
 	// RSS feed links in <head>.
 	add_theme_support( 'automatic-feed-links' );
