@@ -639,3 +639,40 @@ a {
 .elementor .project-card__title a {
     color: var(--color-text);
 }
+
+/* ---------- Forminator ---------- */
+.forminator-ui.forminator-custom-form .forminator-input:focus-visible,
+.forminator-ui.forminator-custom-form .forminator-textarea:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.forminator-ui.forminator-custom-form .forminator-button-submit {
+    min-height: 44px;
+    background: var(--color-primary-dark);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.forminator-ui.forminator-custom-form .forminator-button-submit:hover {
+    background: var(--color-primary);
+}
+
+/* Forminator: error message under a field */
+.forminator-ui.forminator-custom-form[data-design="default"] .forminator-error-message {
+    margin-top: 8px;
+    padding: 4px 10px;
+    background-color: #fef2f2 !important;
+    color: #b91c1c !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Keep the focus ring clear of the message */
+.forminator-ui.forminator-custom-form .forminator-input:focus-visible,
+.forminator-ui.forminator-custom-form .forminator-textarea:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
