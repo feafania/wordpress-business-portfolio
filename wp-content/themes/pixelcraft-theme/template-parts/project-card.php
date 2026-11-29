@@ -6,6 +6,7 @@
  */
 
 $terms = get_the_terms( get_the_ID(), 'project-type' );
+$heading = isset( $args['heading'] ) && in_array( $args['heading'], array( 'h2', 'h3' ), true ) ? $args['heading'] : 'h2';
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'project-card' ); ?>>
 	<?php if ( has_post_thumbnail() ) : ?>
@@ -27,9 +28,9 @@ $terms = get_the_terms( get_the_ID(), 'project-type' );
 			<p class="project-card__type"><?php echo esc_html( $terms[0]->name ); ?></p>
 		<?php endif; ?>
 
-		<h2 class="project-card__title">
-			<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-		</h2>
+		<<?php echo esc_attr( $heading ); ?> class="project-card__title">
+        	<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+        </<?php echo esc_attr( $heading ); ?>>
 
 		<p class="project-card__excerpt"><?php echo esc_html( get_the_excerpt() ); ?></p>
 	</div>

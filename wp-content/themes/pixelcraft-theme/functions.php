@@ -190,3 +190,64 @@ function pixelcraft_project_jsonld() {
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'pixelcraft_project_jsonld' );
+
+/**
+ * Project archives: show 9 per page, newest first.
+ */
+function pixelcraft_project_archive_query( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+	if ( $query->is_post_type_archive( 'project' ) || $query->is_tax( 'project-type' ) ) {
+		$query->set( 'posts_per_page', 9 );
+	}
+}
+add_action( 'pre_get_posts', 'pixelcraft_project_archive_query' );
+
+/**
+ * [pixelcraft_projects count="3" type="web"] - project cards for Elementor pages.
+ */
+function pixelcraft_projects_shortcode( $atts ) {
+	$atts = shortcode_atts(
+		array(
+			'count' => 3,
+			'type'  => '',
+		),
+		$atts,
+		'pixelcraft_projects'
+	);
+
+	$args = array(
+		'post_type'      => 'project',
+		'posts_per_page' => absint( $atts['count'] ),
+		'no_found_rows'  => true,
+	);
+
+	if ( $atts['type'] ) {
+		$args['tax_query'] = array(
+			array(
+				'taxonomy' => 'project-type',
+				'field'    => 'slug',
+				'terms'    => sanitize_title( $atts['type'] ),
+			),
+		);
+	}
+
+	$query = new WP_Query( $args );
+	if ( ! $query->have_posts() ) {
+		return '';
+	}
+
+	ob_start();
+	echo '<div class="project-grid">';
+	while ( $query->have_posts() ) {
+		$query->the_post();
+		get_template_part( 'template-parts/project-card', null, array( 'heading' => 'h3' ) );
+	}
+	echo '</div>';
+	wp_reset_postdata();
+
+	return ob_get_clean();
+}
+add_shortcode( 'pixelcraft_projects', 'pixelcraft_projects_shortcode' );
+
