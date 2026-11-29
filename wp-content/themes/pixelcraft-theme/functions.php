@@ -103,3 +103,9 @@ function pixelcraft_elementor_support() {
 	add_theme_support( 'elementor' );
 }
 add_action( 'after_setup_theme', 'pixelcraft_elementor_support' );
+
+/**
+ * Custom post types, taxonomies and fields.
+ */
+require_once get_template_directory() . '/inc/post-types.php';
+require_once get_template_directory() . '/inc/meta-boxes.php';
