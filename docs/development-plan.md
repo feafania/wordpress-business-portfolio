@@ -21,17 +21,17 @@
 - [x] Full Width page template
 
 ## Phase 5: Custom Post Type
-- [ ] CPT project + taxonomy project-type
-- [ ] Custom fields
+- [x] CPT project + taxonomy project-type
+- [x] Custom fields
 - [x] archive-project.php, single-project.php
-- [ ] 6 sample projects
+- [x] 6 sample projects
 
 ## Phase 6: Content
-- [ ] Build 5 pages in Elementor
-- [ ] Menus
+- [x] Build 5 pages in Elementor
+- [x] Menus
 
 ## Phase 7: Contact form
-- [ ] Contact Form 7 + honeypot/reCAPTCHA
+- [x] Forminator + honeypot/reCAPTCHA
 
 ## Phase 8: SEO
 - [ ] Yoast / Rank Math setup

@@ -8,7 +8,7 @@
 - [x] Archive template(s) created and working (archive.php / category.php if needed)
 - [x] theme.json (global styles, color palette)
 - [x] Enqueue compiled style.css and main.js (with defer)
-- [ ] Theme supports: title-tag, post-thumbnails, menus, html5, custom-logo, automatic-feed-links
+- [x] Theme supports: title-tag, post-thumbnails, menus, html5, custom-logo, automatic-feed-links
 
 ## 2. Elementor (Free)
 - [x] Elementor integrated with custom theme
@@ -21,7 +21,7 @@
 - [x] Home
 - [x] About
 - [x] Services
-- [ ] Projects
+- [x] Projects
 - [x] Contact
 - [x] Realistic structured content (headings, sections, lists, CTAs)
 
