@@ -676,3 +676,21 @@ a {
     outline: 3px solid var(--color-primary);
     outline-offset: 2px;
 }
+
+/* Rank Math breadcrumbs */
+.breadcrumbs p {
+    margin: 0;
+}
+
+.breadcrumbs a {
+    color: var(--color-primary-dark);
+}
+
+.breadcrumbs .separator {
+    margin-inline: 0.375rem;
+    color: var(--color-muted);
+}
+
+.breadcrumbs .last {
+    color: var(--color-muted);
+}

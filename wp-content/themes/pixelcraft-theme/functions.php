@@ -116,6 +116,10 @@ require_once get_template_directory() . '/inc/meta-boxes.php';
  * Breadcrumbs for project views (theme-level, no plugin needed).
  */
 function pixelcraft_breadcrumbs() {
+    if ( function_exists( 'rank_math_the_breadcrumbs' ) ) {
+        rank_math_the_breadcrumbs();
+        return;
+    }
 	$items   = array();
 	$items[] = array( __( 'Home', 'pixelcraft' ), home_url( '/' ) );
 
@@ -127,6 +131,8 @@ function pixelcraft_breadcrumbs() {
 		$items[] = array( single_term_title( '', false ), '' );
 	} elseif ( is_post_type_archive( 'project' ) ) {
 		$items[] = array( __( 'Projects', 'pixelcraft' ), '' );
+	} elseif ( is_page() && ! is_front_page() ) {
+        $items[] = array( get_the_title(), '' );
 	} else {
 		return;
 	}
@@ -250,4 +256,14 @@ function pixelcraft_projects_shortcode( $atts ) {
 	return ob_get_clean();
 }
 add_shortcode( 'pixelcraft_projects', 'pixelcraft_projects_shortcode' );
+
+/**
+ * Rank Math breadcrumb markup: accessible nav with our class.
+ */
+function pixelcraft_rank_math_breadcrumb_args( $args ) {
+	$args['wrap_before'] = '<nav class="breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'pixelcraft' ) . '"><p>';
+	$args['wrap_after']  = '</p></nav>';
+	return $args;
+}
+add_filter( 'rank_math/frontend/breadcrumb/args', 'pixelcraft_rank_math_breadcrumb_args' );
 

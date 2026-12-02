@@ -16,6 +16,9 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	?>
+	<?php if ( ! is_front_page() ) : ?>
+    	<div class="container"><?php pixelcraft_breadcrumbs(); ?></div>
+    <?php endif; ?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'page-content page-content--full' ); ?>>
 		<?php the_content(); ?>
 	</article>
