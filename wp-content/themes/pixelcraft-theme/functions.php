@@ -159,9 +159,14 @@ function pixelcraft_project_jsonld() {
 
 	$id    = get_the_ID();
 	$terms = get_the_terms( $id, 'project-type' );
-	$data  = array(
+
+	$data = array(
 		'@context'      => 'https://schema.org',
 		'@type'         => 'CreativeWork',
+		'@id'           => get_permalink( $id ) . '#project',
+		'isPartOf'      => array(
+            '@id' => get_permalink( $id ) . '#webpage',
+         ),
 		'name'          => get_the_title( $id ),
 		'description'   => wp_strip_all_tags( get_the_excerpt( $id ) ),
 		'url'           => get_permalink( $id ),
@@ -175,17 +180,15 @@ function pixelcraft_project_jsonld() {
 	);
 
 	if ( has_post_thumbnail( $id ) ) {
-		$data['image'] = get_the_post_thumbnail_url( $id, 'large' );
+		$data['image'] = get_the_post_thumbnail_url( $id, 'full' );
 	}
+
 	if ( $terms && ! is_wp_error( $terms ) ) {
 		$data['genre'] = wp_list_pluck( $terms, 'name' );
 	}
 
-	$project_url = get_post_meta( $id, 'project_url', true );
-	if ( $project_url ) {
-		$data['sameAs'] = esc_url_raw( $project_url );
-	}
 	$client = get_post_meta( $id, 'client_name', true );
+
 	if ( $client ) {
 		$data['sponsor'] = array(
 			'@type' => 'Organization',
@@ -193,7 +196,10 @@ function pixelcraft_project_jsonld() {
 		);
 	}
 
-	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	echo '<script type="application/ld+json">' . wp_json_encode(
+		$data,
+		JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+	) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'pixelcraft_project_jsonld' );
 
@@ -267,3 +273,31 @@ function pixelcraft_rank_math_breadcrumb_args( $args ) {
 }
 add_filter( 'rank_math/frontend/breadcrumb/args', 'pixelcraft_rank_math_breadcrumb_args' );
 
+/**
+ * Restore global Schema entities when page Schema Type is None.
+ */
+add_filter( 'rank_math/schema/add_global_entities', '__return_true' );
+
+/**
+ * Improve accessibility of required Forminator textareas.
+ */
+function pixelcraft_forminator_accessibility() {
+	?>
+	<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		document.querySelectorAll(
+			'.forminator-ui textarea.forminator-textarea'
+		).forEach(function (field) {
+			const label = document.querySelector(
+				'label[for="' + field.id + '"]'
+			);
+
+			if (label && label.querySelector('.forminator-required')) {
+				field.setAttribute('aria-required', 'true');
+			}
+		});
+	});
+	</script>
+	<?php
+}
+add_action( 'wp_footer', 'pixelcraft_forminator_accessibility', 20 );

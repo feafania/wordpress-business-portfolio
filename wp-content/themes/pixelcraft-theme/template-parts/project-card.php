@@ -15,9 +15,10 @@ $heading = isset( $args['heading'] ) && in_array( $args['heading'], array( 'h2',
 			the_post_thumbnail(
 				'pixelcraft-card',
 				array(
-					'loading'  => 'lazy',
-					'sizes'    => '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw',
-				)
+                	'loading'  => 'lazy',
+                	'decoding' => 'async',
+                	'sizes'    => '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw',
+                )
 			);
 			?>
 		</a>

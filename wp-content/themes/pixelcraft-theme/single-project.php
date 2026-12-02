@@ -39,8 +39,15 @@ while ( have_posts() ) :
 
 		<?php if ( has_post_thumbnail() ) : ?>
 			<div class="single-project__image">
-				<?php the_post_thumbnail( 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
-			</div>
+                <?php
+                the_post_thumbnail(
+                    'large',
+                    array(
+                        'loading'       => 'eager',
+                        'fetchpriority' => 'high',
+                    )
+                );
+?>			</div>
 		<?php endif; ?>
 
 		<div class="single-project__layout">

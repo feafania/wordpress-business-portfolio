@@ -34,12 +34,17 @@ $types = get_terms(
 					</a>
 				</li>
 				<?php foreach ( $types as $type ) : ?>
-					<li>
-						<a href="<?php echo esc_url( get_term_link( $type ) ); ?>">
-							<?php echo esc_html( $type->name ); ?>
-						</a>
-					</li>
-				<?php endforeach; ?>
+                	<li>
+                		<a
+                			href="<?php echo esc_url( get_term_link( $type ) ); ?>"
+                			<?php if ( is_tax( 'project-type', $type->slug ) ) : ?>
+                				aria-current="page"
+                			<?php endif; ?>
+                		>
+                			<?php echo esc_html( $type->name ); ?>
+                		</a>
+                	</li>
+                <?php endforeach; ?>
 			</ul>
 		</nav>
 	<?php endif; ?>

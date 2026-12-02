@@ -27,6 +27,7 @@ function pixelcraft_register_project_cpt() {
 				'menu_name'          => __( 'Projects', 'pixelcraft' ),
 			),
 			'public'        => true,
+			'publicly_queryable' => true,
 			'has_archive'   => 'projects',
 			'rewrite'       => array(
 				'slug'       => 'projects',
@@ -35,6 +36,7 @@ function pixelcraft_register_project_cpt() {
 			'menu_icon'     => 'dashicons-portfolio',
 			'menu_position' => 5,
 			'show_in_rest'  => true,
+			'query_var'     => true,
 			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),
 		)
 	);
@@ -53,6 +55,7 @@ function pixelcraft_register_project_cpt() {
 			'hierarchical'      => true,
 			'public'            => true,
 			'show_admin_column' => true,
+            'query_var'         => true,
 			'show_in_rest'      => true,
 			'rewrite'           => array(
 				'slug'       => 'project-type',

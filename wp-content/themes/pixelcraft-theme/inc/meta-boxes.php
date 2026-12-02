@@ -14,15 +14,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function pixelcraft_project_fields() {
 	return array(
-		'project_url'      => array(
+		'project_url' => array(
 			'label' => __( 'Live site URL', 'pixelcraft' ),
 			'type'  => 'url',
 		),
-		'repo_url'         => array(
+		'repo_url' => array(
 			'label' => __( 'Repository URL (GitHub, optional)', 'pixelcraft' ),
 			'type'  => 'url',
 		),
-		'client_name'      => array(
+		'client_name' => array(
 			'label' => __( 'Client name (optional)', 'pixelcraft' ),
 			'type'  => 'text',
 		),
@@ -30,7 +30,7 @@ function pixelcraft_project_fields() {
 			'label' => __( 'Key features (one per line)', 'pixelcraft' ),
 			'type'  => 'textarea',
 		),
-		'project_tech'     => array(
+		'project_tech' => array(
 			'label' => __( 'Tech stack (comma separated)', 'pixelcraft' ),
 			'type'  => 'text',
 		),
@@ -64,9 +64,9 @@ function pixelcraft_register_project_meta() {
 				'sanitize_callback' => function ( $value ) use ( $type ) {
 					return pixelcraft_sanitize_field( $value, $type );
 				},
-				'auth_callback'     => function () {
-					return current_user_can( 'edit_posts' );
-				},
+				'auth_callback'     => function ( $allowed, $meta_key, $post_id ) {
+                	return current_user_can( 'edit_post', $post_id );
+                },
 			)
 		);
 	}
@@ -110,6 +110,9 @@ function pixelcraft_save_project_meta( $post_id ) {
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 		return;
 	}
+    if ( 'project' !== get_post_type( $post_id ) ) {
+    	return;
+    }
 	if ( ! current_user_can( 'edit_post', $post_id ) ) {
 		return;
 	}
