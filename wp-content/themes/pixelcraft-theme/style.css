@@ -694,3 +694,7 @@ a {
 .breadcrumbs .last {
     color: var(--color-muted);
 }
+
+.breadcrumbs-bar {
+    padding-bottom: 1rem;
+}

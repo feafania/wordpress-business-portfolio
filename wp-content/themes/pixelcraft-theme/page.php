@@ -17,7 +17,7 @@ while ( have_posts() ) :
 		&& \Elementor\Plugin::$instance->documents->get( get_the_ID() )->is_built_with_elementor();
 	?>
 	<?php if ( ! is_front_page() ) : ?>
-    	<div class="container"><?php pixelcraft_breadcrumbs(); ?></div>
+    	<div class="container breadcrumbs-bar"><?php pixelcraft_breadcrumbs(); ?></div>
     <?php endif; ?>
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'page-content' ); ?>>
 		<?php if ( ! $built_with_elementor ) : ?>
