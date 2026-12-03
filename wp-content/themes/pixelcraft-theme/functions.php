@@ -69,26 +69,37 @@ function pixelcraft_content_width() {
 add_action( 'after_setup_theme', 'pixelcraft_content_width', 0 );
 
 /**
+ * Use minified assets in production, source files when WP_DEBUG is on.
+ */
+function pixelcraft_asset_path( $source, $minified ) {
+	$use_min = ! ( defined( 'WP_DEBUG' ) && WP_DEBUG )
+		&& file_exists( get_template_directory() . $minified );
+
+	return $use_min ? $minified : $source;
+}
+
+/**
  * Enqueue styles and scripts.
  */
 function pixelcraft_enqueue_assets() {
 	$theme_dir = get_template_directory();
 	$theme_uri = get_template_directory_uri();
 
-	// Main stylesheet (style.css in the theme root).
+	$css = pixelcraft_asset_path( '/style.css', '/assets/css/style.min.css' );
+	$js  = pixelcraft_asset_path( '/assets/js/main.js', '/assets/js/main.min.js' );
+
 	wp_enqueue_style(
 		'pixelcraft-style',
-		get_stylesheet_uri(),
+		$theme_uri . $css,
 		array(),
-		filemtime( $theme_dir . '/style.css' )
+		filemtime( $theme_dir . $css )
 	);
 
-	// Main script, loaded in the footer with defer.
 	wp_enqueue_script(
 		'pixelcraft-main',
-		$theme_uri . '/assets/js/main.js',
+		$theme_uri . $js,
 		array(),
-		filemtime( $theme_dir . '/assets/js/main.js' ),
+		filemtime( $theme_dir . $js ),
 		array(
 			'strategy'  => 'defer',
 			'in_footer' => true,

@@ -718,3 +718,11 @@ a {
         transform: none;
     }
 }
+
+/* Elementor global fonts follow the theme's system font stack */
+body[class*="elementor-kit-"] {
+    --e-global-typography-primary-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --e-global-typography-secondary-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --e-global-typography-text-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --e-global-typography-accent-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

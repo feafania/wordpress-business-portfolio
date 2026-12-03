@@ -41,11 +41,12 @@ while ( have_posts() ) :
 			<div class="single-project__image">
                 <?php
                 the_post_thumbnail(
-                    'large',
-                    array(
-                        'loading'       => 'eager',
-                        'fetchpriority' => 'high',
-                    )
+                	'pixelcraft-card-lg',
+                	array(
+                		'loading'       => 'eager',
+                		'fetchpriority' => 'high',
+                		'sizes'         => '(min-width: 1200px) 1136px, 100vw',
+                	)
                 );
 ?>			</div>
 		<?php endif; ?>

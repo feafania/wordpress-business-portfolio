@@ -1,0 +1,13 @@
+{
+  "name": "pixelcraft-theme",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "esbuild style.css --minify --outfile=assets/css/style.min.css",
+    "build:js": "esbuild assets/js/main.js --minify --outfile=assets/js/main.min.js",
+    "build": "npm run build:css && npm run build:js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
