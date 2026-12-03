@@ -26,25 +26,22 @@
 		</nav>
 
 		<div class="site-footer__col">
-			<p class="site-footer__title"><?php esc_html_e( 'Follow us', 'pixelcraft' ); ?></p>
-			<ul class="social-links">
-				<li>
-					<a href="#" rel="noopener">
-						<span class="screen-reader-text"><?php esc_html_e( 'Pixelcraft on', 'pixelcraft' ); ?></span>LinkedIn
-					</a>
-				</li>
-				<li>
-					<a href="#" rel="noopener">
-						<span class="screen-reader-text"><?php esc_html_e( 'Pixelcraft on', 'pixelcraft' ); ?></span>GitHub
-					</a>
-				</li>
-				<li>
-					<a href="#" rel="noopener">
-						<span class="screen-reader-text"><?php esc_html_e( 'Pixelcraft on', 'pixelcraft' ); ?></span>Instagram
-					</a>
-				</li>
-			</ul>
-		</div>
+            <p class="site-footer__title">
+                <?php esc_html_e( 'Follow us', 'pixelcraft' ); ?>
+            </p>
+            <ul class="social-links">
+                <li>
+                    <a href="https://www.linkedin.com/in/tatsiana-kashko" target="_blank">
+                        LinkedIn
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/feafania/wordpress-business-portfolio" target="_blank">
+                        GitHub
+                    </a>
+                </li>
+            </ul>
+        </div>
 
 	</div>
 

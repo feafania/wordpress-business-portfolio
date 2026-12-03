@@ -698,3 +698,23 @@ a {
 .breadcrumbs-bar {
     padding-bottom: 1rem;
 }
+
+/* Forminator: readable placeholders and visible field borders */
+.forminator-ui.forminator-custom-form[data-design="default"] .forminator-input,
+.forminator-ui.forminator-custom-form[data-design="default"] .forminator-textarea {
+    border-color: #64748b !important;
+}
+
+.forminator-ui.forminator-custom-form[data-design="default"] .forminator-input::placeholder,
+.forminator-ui.forminator-custom-form[data-design="default"] .forminator-textarea::placeholder {
+    color: #475569 !important;
+    opacity: 1;
+}
+
+/* Reduced motion: no card lift */
+@media (prefers-reduced-motion: reduce) {
+    .project-card:hover,
+    .project-card:focus-within {
+        transform: none;
+    }
+}
