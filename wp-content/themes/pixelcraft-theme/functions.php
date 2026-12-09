@@ -312,3 +312,62 @@ function pixelcraft_forminator_accessibility() {
 	<?php
 }
 add_action( 'wp_footer', 'pixelcraft_forminator_accessibility', 20 );
+
+/**
+ * Custom server-side validation for the Pixelcraft contact form.
+ *
+ * Name: letters, spaces, apostrophes and hyphens only.
+ * Message: at least 20 characters.
+ */
+function pixelcraft_forminator_custom_validation(
+	$submit_errors,
+	$form_id,
+	$field_data_array
+) {
+	// Only validate the Pixelcraft contact form.
+	if ( 274 !== (int) $form_id ) {
+		return $submit_errors;
+	}
+
+	foreach ( $field_data_array as $field ) {
+		$field_name  = $field['name'] ?? '';
+		$field_value = $field['value'] ?? '';
+
+		if ( ! is_string( $field_value ) ) {
+			continue;
+		}
+
+		$value = trim( $field_value );
+
+		// Validate Name.
+		if ( 'name-1' === $field_name && '' !== $value ) {
+			if ( ! preg_match(
+				"/^[\p{L}\p{M}]+(?:[ '\x{2019}-][\p{L}\p{M}]+)*$/u",
+				$value
+			) ) {
+				$submit_errors[]['name-1'] =
+					'Please enter a valid name using letters only.';
+			}
+		}
+
+		// Validate Message.
+		if ( 'textarea-1' === $field_name && '' !== $value ) {
+			$length = function_exists( 'mb_strlen' )
+				? mb_strlen( $value, 'UTF-8' )
+				: strlen( $value );
+
+			if ( $length < 20 ) {
+				$submit_errors[]['textarea-1'] =
+					'Please enter a message containing at least 20 characters.';
+			}
+		}
+	}
+
+	return $submit_errors;
+}
+add_filter(
+	'forminator_custom_form_submit_errors',
+	'pixelcraft_forminator_custom_validation',
+	10,
+	3
+);
